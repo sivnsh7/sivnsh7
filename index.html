@@ -3,230 +3,360 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b0a">
-  <meta name="description" content="A new direction is taking shape. The SIVNSH7 brand is evolving.">
-  <meta property="og:title" content="SIVNSH7 — A new direction">
-  <meta property="og:description" content="The next chapter is taking shape.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F9F5EA">
+  <meta name="description" content="SIVNSH7 is moving beyond its previous niche. A new focus is taking shape.">
   <meta property="og:type" content="website">
-  <title>SIVNSH7 — A new direction</title>
+  <meta property="og:title" content="SIVNSH7 | A new direction">
+  <meta property="og:description" content="Same name. New direction.">
+  <link rel="canonical" href="https://sivnsh7.in/">
+  <title>SIVNSH7 | A new direction</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #090b0a;
-      --surface: #111512;
-      --text: #f2f4ef;
-      --muted: #9ba49b;
-      --line: rgba(235, 244, 234, .14);
-      --accent: #c6f36a;
-      --font: "Manrope", "Arial", sans-serif;
+      color-scheme: light;
+
+      /* Keep the live site's paper, ochre, Bricolage, and Space Grotesk identity. */
+      --color-paper: #F9F5EA;
+      --color-ink: #211C15;
+      --color-body: #4F4738;
+      --color-muted: #766C5A;
+      --color-accent: #9C7B3F;
+      --color-rule: rgba(79, 71, 56, 0.22);
+
+      --font-display: "Bricolage Grotesque", "Arial", sans-serif;
+      --font-body: "Space Grotesk", "Segoe UI", sans-serif;
+      --page-gutter: clamp(1.25rem, 5vw, 4.75rem);
+      --content-width: 82rem;
     }
-    * { box-sizing: border-box; }
-    html { min-height: 100%; background: var(--bg); }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-width: 0;
+      min-height: 100%;
+      background: var(--color-paper);
+      scroll-behavior: smooth;
+    }
+
     body {
+      min-width: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
-      color: var(--text);
-      font-family: var(--font);
-      background:
-        radial-gradient(ellipse at 78% 18%, rgba(127, 173, 74, .12), transparent 34rem),
-        radial-gradient(ellipse at 12% 92%, rgba(82, 123, 105, .09), transparent 30rem),
-        var(--bg);
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      padding: clamp(24px, 5vw, 64px);
-      overflow-x: hidden;
+      padding-inline: var(--page-gutter);
+      display: flex;
+      flex-direction: column;
+      color: var(--color-ink);
+      background: var(--color-paper);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .16;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
-      mix-blend-mode: soft-light;
+
+    a {
+      color: inherit;
     }
-    a { color: inherit; }
-    .topbar, .footer {
-      width: min(100%, 1120px);
+
+    a:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 10;
+      top: 0.75rem;
+      left: var(--page-gutter);
+      min-height: 44px;
+      padding: 0.7rem 0.9rem;
+      transform: translateY(-160%);
+      color: var(--color-paper);
+      background: var(--color-ink);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header,
+    .site-footer,
+    .page-main {
+      width: 100%;
+      max-width: var(--content-width);
       margin-inline: auto;
+    }
+
+    .site-header {
+      min-height: 5.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 1.5rem;
+      padding-block: 1.35rem;
+      border-bottom: 1px solid var(--color-rule);
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .16em;
-    }
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      color: var(--accent);
-      font-size: 12px;
-      letter-spacing: -.04em;
-    }
-    .top-note, .footer-note {
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    main {
-      width: min(100%, 1120px);
-      margin: auto;
-      padding-block: clamp(92px, 15vh, 170px);
-      position: relative;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      margin-bottom: 30px;
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 18px rgba(198, 243, 106, .7);
-    }
-    h1 {
-      max-width: 980px;
-      margin: 0;
-      font-size: clamp(52px, 9.3vw, 116px);
-      line-height: .99;
-      letter-spacing: -.085em;
+
+    .wordmark {
+      flex: 0 0 auto;
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
       font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1;
     }
+
+    .header-context {
+      max-width: 15rem;
+      margin: 0;
+      color: var(--color-muted);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      line-height: 1.5;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .page-main {
+      flex: 1 0 auto;
+      display: grid;
+      align-items: center;
+      padding-block: clamp(4.5rem, 12vh, 10rem);
+    }
+
+    .hero {
+      width: 100%;
+    }
+
+    .eyebrow {
+      margin: 0 0 clamp(1.6rem, 3.2vw, 2.7rem);
+      color: var(--color-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.65fr);
+      align-items: end;
+      column-gap: clamp(2.5rem, 7vw, 7rem);
+      row-gap: 2.5rem;
+    }
+
+    h1 {
+      max-width: 12ch;
+      margin: 0;
+      color: var(--color-ink);
+      font-family: var(--font-display);
+      font-size: clamp(4.25rem, 8.4vw, 8rem);
+      font-weight: 600;
+      letter-spacing: -0.075em;
+      line-height: 0.94;
+      text-wrap: balance;
+    }
+
     h1 span {
       display: block;
-      color: var(--accent);
+      color: var(--color-accent);
       font-weight: 500;
     }
-    .intro {
-      max-width: 510px;
-      margin: 34px 0 0;
-      color: #b4bcb3;
-      font-size: clamp(15px, 1.55vw, 18px);
-      line-height: 1.85;
-      letter-spacing: -.015em;
+
+    .hero-copy {
+      max-width: 27rem;
+      padding-bottom: 0.45rem;
     }
-    .links {
+
+    .hero-copy p {
+      margin: 0;
+      color: var(--color-body);
+      font-size: clamp(1rem, 1.25vw, 1.15rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.75;
+    }
+
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem 2.5rem;
+      padding-block: 1.35rem 1.6rem;
+      border-top: 1px solid var(--color-rule);
+    }
+
+    .copyright {
+      margin: 0;
+      color: var(--color-muted);
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+
+    .social-nav {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 42px;
+      gap: 0.5rem 2rem;
     }
-    .social {
+
+    .social-link {
       min-height: 48px;
-      min-width: 148px;
-      padding: 0 19px;
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      color: var(--text);
-      background: rgba(255, 255, 255, .025);
+      gap: 0.55rem;
+      padding-block: 0.65rem;
+      border-bottom: 1px solid transparent;
+      color: var(--color-ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.4;
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+      transition: border-color 160ms ease, color 160ms ease;
     }
-    .social:hover {
-      transform: translateY(-2px);
-      border-color: rgba(198, 243, 106, .55);
-      background: rgba(198, 243, 106, .07);
+
+    .social-link span {
+      color: var(--color-muted);
+      font-size: 0.8rem;
+      font-weight: 400;
     }
-    .social span:last-child {
-      color: var(--accent);
-      font-size: 17px;
-      font-weight: 500;
+
+    .social-link:hover {
+      border-bottom-color: var(--color-accent);
+      color: var(--color-accent);
     }
-    .footer {
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
+
+    @media (max-width: 760px) {
+      .site-header {
+        min-height: 4.75rem;
+      }
+
+      .page-main {
+        padding-block: clamp(4rem, 10vh, 6.5rem);
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+      }
+
+      h1 {
+        max-width: 11ch;
+        font-size: clamp(3.55rem, 12.7vw, 5.8rem);
+        line-height: 0.98;
+      }
+
+      .hero-copy {
+        max-width: 34rem;
+        padding: 0;
+      }
+
+      .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .social-nav {
+        gap: 0.25rem 1.4rem;
+      }
     }
-    .copyright {
-      color: #858e85;
-      font-size: 11px;
-      letter-spacing: .015em;
+
+    @media (max-width: 380px) {
+      .header-context {
+        max-width: 10rem;
+        font-size: 0.64rem;
+      }
+
+      h1 {
+        font-size: clamp(3.2rem, 13.8vw, 3.55rem);
+        letter-spacing: -0.07em;
+      }
+
+      .social-nav {
+        gap: 0.15rem 1rem;
+      }
     }
-    .footer-note { letter-spacing: .12em; }
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-    }
-    @media (max-width: 560px) {
-      body { padding: 22px; }
-      .top-note { max-width: 130px; text-align: right; line-height: 1.7; }
-      main { padding-block: 105px 120px; }
-      h1 { font-size: clamp(48px, 14vw, 72px); }
-      .intro { margin-top: 26px; }
-      .links { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-      .social { min-width: 0; padding-inline: 13px; gap: 10px; }
-      .footer { align-items: flex-start; flex-direction: column; gap: 9px; }
-    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
     }
   </style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="https://sivnsh7.in" aria-label="SIVNSH7">
-      <span class="brand-mark">S7</span>
-      <span>SIVNSH7</span>
-    </a>
-    <span class="top-note">A new chapter · 2026</span>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wordmark">SIVNSH7</div>
+    <p class="header-context">A personal note on direction</p>
   </header>
 
-  <main>
-    <div class="eyebrow">The direction is changing</div>
-    <h1>
-      A different focus.
-      <span>A new chapter.</span>
-    </h1>
-    <p class="intro">
-      I'm moving beyond the niche this brand once represented. New interests,
-      new work, and a clearer point of view are taking shape. This space is being
-      rebuilt to reflect what comes next.
-    </p>
+  <main class="page-main" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">A change in focus</p>
 
-    <nav class="links" aria-label="Social links">
-      <a class="social" href="https://www.instagram.com/ig-sivnx7/" target="_blank" rel="noopener noreferrer">
-        <span>Instagram</span><span aria-hidden="true">↗</span>
-      </a>
-      <a class="social" href="https://github.com/sivnsh7" target="_blank" rel="noopener noreferrer">
-        <span>GitHub</span><span aria-hidden="true">↗</span>
-      </a>
-    </nav>
+      <div class="hero-grid">
+        <h1 id="page-title">
+          Same name.
+          <span>New direction.</span>
+        </h1>
+
+        <div class="hero-copy">
+          <p>
+            I'm taking SIVNSH7 beyond its previous niche. The next focus is still
+            taking shape, so I'm leaving room for the work to define it.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer">
-    <span class="copyright">© 2026 Shivansh. All rights reserved.</span>
-    <span class="footer-note">SIVNSH7 / In transition</span>
+  <footer class="site-footer">
+    <p class="copyright">© 2026 Shivansh. All rights reserved.</p>
+
+    <nav class="social-nav" aria-label="Social profiles">
+      <a class="social-link"
+         href="https://www.instagram.com/ig-sivnx7/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Instagram profile, ig-sivnx7">
+        Instagram <span>@ig-sivnx7</span>
+      </a>
+
+      <a class="social-link"
+         href="https://github.com/sivnsh7"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="GitHub profile, sivnsh7">
+        GitHub <span>@sivnsh7</span>
+      </a>
+    </nav>
   </footer>
 </body>
 </html>
