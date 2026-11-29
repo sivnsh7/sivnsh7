@@ -20,6 +20,7 @@
     :root {
       color-scheme: light;
 
+      /* Design read: personal-brand transition for existing followers, in a warm editorial language. ENERGY 2 / RHYTHM 2 / MOTION 1. */
       /* Keep the live site's paper, ochre, Bricolage, and Space Grotesk identity. */
       --color-paper: #F9F5EA;
       --color-ink: #211C15;
@@ -65,6 +66,11 @@
 
     a {
       color: inherit;
+    }
+
+    .skip-link,
+    .social-link {
+      cursor: pointer;
     }
 
     a:focus-visible {
@@ -236,7 +242,8 @@
       font-weight: 400;
     }
 
-    .social-link:hover {
+    .social-link:hover,
+    .social-link:active {
       border-bottom-color: var(--color-accent);
       color: var(--color-accent);
     }
