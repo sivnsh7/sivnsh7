@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#F9F5EA">
-  <meta name="description" content="SIVNSH7 is moving beyond its previous niche. A new focus is taking shape.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#081B17">
+  <meta name="description" content="SIVNSH7 is moving beyond its previous niche. A quiet note while the next focus takes shape.">
+  <meta name="robots" content="index,follow">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SIVNSH7 | A new direction">
-  <meta property="og:description" content="Same name. New direction.">
-  <link rel="canonical" href="https://www.sivnsh7.in/">
+  <meta property="og:title" content="SIVNSH7 | Same name. New direction.">
+  <meta property="og:description" content="The name stays. The direction is changing.">
   <meta property="og:url" content="https://www.sivnsh7.in/">
-  <title>SIVNSH7 | A new direction</title>
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://www.sivnsh7.in/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>SIVNSH7 | Same name. New direction.</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,21 +22,22 @@
 
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: dark;
 
-      /* Design read: personal-brand transition for existing followers, in a warm editorial language. ENERGY 2 / RHYTHM 2 / MOTION 1. */
-      /* Keep the live site's paper, ochre, Bricolage, and Space Grotesk identity. */
-      --color-paper: #F9F5EA;
-      --color-ink: #211C15;
-      --color-body: #4F4738;
-      --color-muted: #766C5A;
-      --color-accent: #9C7B3F;
-      --color-rule: rgba(79, 71, 56, 0.22);
+      /* Design read: single-screen personal-brand transition, aurora glass and surreal editorial minimalism. */
+      /* ENERGY 2 / RHYTHM 1 / MOTION 1. */
+      /* The deep green and mineral-lime pair make the aurora feel botanical rather than blue-purple tech wallpaper. */
+      --brand-deep: #081B17;
+      --brand-lime: #D9F59A;
+      --surface-glass: rgba(239, 247, 230, 0.075);
+      --text-primary: #F2F4EC;
+      --text-secondary: #C0CEC2;
+      --line-soft: rgba(242, 244, 236, 0.22);
 
       --font-display: "Bricolage Grotesque", "Arial", sans-serif;
       --font-body: "Space Grotesk", "Segoe UI", sans-serif;
+      --content-width: 80rem;
       --page-gutter: clamp(1.25rem, 5vw, 4.75rem);
-      --content-width: 82rem;
     }
 
     *,
@@ -45,7 +49,7 @@
     html {
       min-width: 0;
       min-height: 100%;
-      background: var(--color-paper);
+      background: var(--brand-deep);
       scroll-behavior: smooth;
     }
 
@@ -57,8 +61,11 @@
       padding-inline: var(--page-gutter);
       display: flex;
       flex-direction: column;
-      color: var(--color-ink);
-      background: var(--color-paper);
+      overflow-x: clip;
+      color: var(--text-primary);
+      background:
+        radial-gradient(ellipse at 80% 47%, rgba(217, 245, 154, 0.075), transparent 31rem),
+        var(--brand-deep);
       font-family: var(--font-body);
       font-size: 1rem;
       -webkit-font-smoothing: antialiased;
@@ -67,17 +74,13 @@
 
     a {
       color: inherit;
-    }
-
-    .skip-link,
-    .social-link {
       cursor: pointer;
     }
 
     a:focus-visible {
-      outline: 2px solid var(--color-accent);
-      outline-offset: 4px;
-      border-radius: 2px;
+      outline: 2px solid var(--brand-lime);
+      outline-offset: 5px;
+      border-radius: 3px;
     }
 
     .skip-link {
@@ -88,8 +91,8 @@
       min-height: 44px;
       padding: 0.7rem 0.9rem;
       transform: translateY(-160%);
-      color: var(--color-paper);
-      background: var(--color-ink);
+      color: var(--brand-deep);
+      background: var(--brand-lime);
       font-size: 0.9rem;
       text-decoration: none;
     }
@@ -99,8 +102,8 @@
     }
 
     .site-header,
-    .site-footer,
-    .page-main {
+    .site-main,
+    .site-footer {
       width: 100%;
       max-width: var(--content-width);
       margin-inline: auto;
@@ -113,191 +116,334 @@
       justify-content: space-between;
       gap: 1.5rem;
       padding-block: 1.35rem;
-      border-bottom: 1px solid var(--color-rule);
+      border-bottom: 1px solid var(--line-soft);
     }
 
     .wordmark {
       flex: 0 0 auto;
-      color: var(--color-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--text-primary);
       font-family: var(--font-body);
       font-size: 0.9rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.17em;
       line-height: 1;
+      text-decoration: none;
     }
 
-    .header-context {
-      max-width: 15rem;
+    .wordmark span {
+      color: var(--brand-lime);
+    }
+
+    .header-note {
       margin: 0;
-      color: var(--color-muted);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.11em;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
       line-height: 1.5;
       text-align: right;
-      text-transform: uppercase;
     }
 
-    .page-main {
+    .site-main {
       flex: 1 0 auto;
       display: grid;
       align-items: center;
-      padding-block: clamp(4.5rem, 12vh, 10rem);
+      padding-block: clamp(3.75rem, 9vh, 7.5rem);
     }
 
     .hero {
-      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(17rem, 0.88fr);
+      align-items: center;
+      gap: clamp(2rem, 5.5vw, 6rem);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
     }
 
     .eyebrow {
-      margin: 0 0 clamp(1.6rem, 3.2vw, 2.7rem);
-      color: var(--color-muted);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.65fr);
-      align-items: end;
-      column-gap: clamp(2.5rem, 7vw, 7rem);
-      row-gap: 2.5rem;
+      margin: 0 0 clamp(1.45rem, 3vw, 2.25rem);
+      color: var(--brand-lime);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1.5;
     }
 
     h1 {
-      max-width: 12ch;
+      max-width: 10ch;
       margin: 0;
-      color: var(--color-ink);
+      color: var(--text-primary);
       font-family: var(--font-display);
-      font-size: clamp(4.25rem, 8.4vw, 8rem);
+      font-size: clamp(4.5rem, 8.7vw, 8.1rem);
       font-weight: 600;
-      letter-spacing: -0.075em;
-      line-height: 0.94;
+      letter-spacing: -0.078em;
+      line-height: 0.92;
       text-wrap: balance;
     }
 
     h1 span {
       display: block;
-      color: var(--color-accent);
+      color: var(--brand-lime);
       font-weight: 500;
     }
 
-    .hero-copy {
-      max-width: 27rem;
-      padding-bottom: 0.45rem;
-    }
-
-    .hero-copy p {
-      margin: 0;
-      color: var(--color-body);
-      font-size: clamp(1rem, 1.25vw, 1.15rem);
+    .hero-description {
+      max-width: 35rem;
+      margin: clamp(1.75rem, 3.2vw, 2.5rem) 0 0;
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 1.25vw, 1.13rem);
       font-weight: 400;
-      letter-spacing: -0.015em;
-      line-height: 1.75;
-    }
-
-    .site-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem 2.5rem;
-      padding-block: 1.35rem 1.6rem;
-      border-top: 1px solid var(--color-rule);
-    }
-
-    .copyright {
-      margin: 0;
-      color: var(--color-muted);
-      font-size: 0.78rem;
-      line-height: 1.6;
+      letter-spacing: -0.012em;
+      line-height: 1.72;
     }
 
     .social-nav {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.5rem 2rem;
+      gap: 0.75rem 1.2rem;
+      margin-top: clamp(1.9rem, 3.4vw, 2.6rem);
     }
 
     .social-link {
       min-height: 48px;
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding-block: 0.65rem;
-      border-bottom: 1px solid transparent;
-      color: var(--color-ink);
-      font-size: 0.85rem;
+      justify-content: center;
+      gap: 0.7rem;
+      padding: 0.75rem 1.05rem;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      font-size: 0.9rem;
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.35;
       text-decoration: none;
-      transition: border-color 160ms ease, color 160ms ease;
+      transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease;
     }
 
     .social-link span {
-      color: var(--color-muted);
       font-size: 0.8rem;
       font-weight: 400;
+      opacity: 0.86;
     }
 
-    .social-link:hover,
-    .social-link:active {
-      border-bottom-color: var(--color-accent);
-      color: var(--color-accent);
+    .social-link-primary {
+      color: var(--brand-deep);
+      background: var(--brand-lime);
+      border-color: var(--brand-lime);
     }
 
-    @media (max-width: 760px) {
+    .social-link-primary:hover,
+    .social-link-primary:active {
+      background: #E6F8BE;
+      border-color: #E6F8BE;
+    }
+
+    .social-link-secondary {
+      color: var(--text-primary);
+      border-color: var(--line-soft);
+      background: rgba(239, 247, 230, 0.025);
+    }
+
+    .social-link-secondary:hover,
+    .social-link-secondary:active {
+      border-color: rgba(217, 245, 154, 0.7);
+      background: rgba(217, 245, 154, 0.07);
+    }
+
+    /* One glass sculpture carries the page's aurora and 3D idea. Nothing else is blurred or glowing. */
+    .hero-visual {
+      position: relative;
+      width: min(100%, 34rem);
+      aspect-ratio: 1 / 1;
+      margin-inline: auto;
+      perspective: 1100px;
+      isolation: isolate;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      z-index: -1;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 46% 40%, rgba(217, 245, 154, 0.37), transparent 58%);
+      filter: blur(34px);
+      transform: translateZ(-40px);
+    }
+
+    .visual-shell {
+      position: absolute;
+      inset: 7%;
+      transform-style: preserve-3d;
+      transform: rotateX(9deg) rotateY(-17deg) rotateZ(-8deg);
+    }
+
+    .visual-glass {
+      position: absolute;
+      inset: 14% 20%;
+      border: 1px solid rgba(242, 244, 236, 0.34);
+      border-radius: 47% 53% 56% 44% / 42% 47% 53% 58%;
+      background:
+        linear-gradient(142deg,
+          rgba(242, 244, 236, 0.17),
+          var(--surface-glass) 42%,
+          rgba(217, 245, 154, 0.11));
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.34),
+        inset -16px -20px 42px rgba(4, 18, 14, 0.43),
+        0 26px 72px rgba(0, 0, 0, 0.22);
+      -webkit-backdrop-filter: blur(18px) saturate(118%);
+      backdrop-filter: blur(18px) saturate(118%);
+      transform: translateZ(30px) rotateZ(-18deg);
+    }
+
+    .visual-orbit {
+      position: absolute;
+      inset: 27% 3%;
+      border: 1px solid rgba(217, 245, 154, 0.7);
+      border-radius: 50%;
+      box-shadow: 0 0 42px rgba(217, 245, 154, 0.1);
+      transform: rotateX(67deg) rotateZ(-24deg) translateZ(58px);
+    }
+
+    .visual-orbit-inner {
+      position: absolute;
+      inset: 13% 17%;
+      border: 1px solid rgba(242, 244, 236, 0.28);
+      border-radius: 50%;
+      transform: rotateX(68deg) rotateZ(38deg) translateZ(83px);
+    }
+
+    .visual-cut {
+      position: absolute;
+      top: 15%;
+      right: 19%;
+      width: 17%;
+      height: 68%;
+      border-right: 1px solid rgba(217, 245, 154, 0.56);
+      border-radius: 50%;
+      transform: rotateZ(27deg) rotateY(28deg) translateZ(104px);
+    }
+
+    .site-footer {
+      min-height: 5.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      padding-block: 1.25rem 1.5rem;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .copyright {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      line-height: 1.6;
+    }
+
+    .footer-note {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    @media (max-width: 780px) {
       .site-header {
         min-height: 4.75rem;
       }
 
-      .page-main {
-        padding-block: clamp(4rem, 10vh, 6.5rem);
+      .site-main {
+        padding-block: 2.75rem 3.75rem;
       }
 
-      .hero-grid {
+      .hero {
         grid-template-columns: minmax(0, 1fr);
-        gap: 2rem;
+        gap: 0.5rem;
+      }
+
+      .hero-visual {
+        grid-row: 1;
+        width: min(61vw, 17rem);
+        margin: -0.5rem 0 -1.15rem auto;
+      }
+
+      .hero-copy {
+        grid-row: 2;
+      }
+
+      .eyebrow {
+        margin-bottom: 1.4rem;
       }
 
       h1 {
         max-width: 11ch;
-        font-size: clamp(3.55rem, 12.7vw, 5.8rem);
-        line-height: 0.98;
+        font-size: clamp(3.4rem, 13vw, 5.4rem);
+        line-height: 0.96;
       }
 
-      .hero-copy {
+      .hero-description {
         max-width: 34rem;
-        padding: 0;
+        margin-top: 1.65rem;
+        font-size: 1rem;
+      }
+
+      .social-nav {
+        margin-top: 1.8rem;
       }
 
       .site-footer {
         align-items: flex-start;
         flex-direction: column;
-        gap: 0.8rem;
+        gap: 0.35rem;
       }
 
-      .social-nav {
-        gap: 0.25rem 1.4rem;
+      .footer-note {
+        text-align: left;
       }
     }
 
     @media (max-width: 380px) {
-      .header-context {
+      .header-note {
         max-width: 10rem;
-        font-size: 0.64rem;
+        font-size: 0.7rem;
+      }
+
+      .hero-visual {
+        width: min(58vw, 13rem);
       }
 
       h1 {
-        font-size: clamp(3.2rem, 13.8vw, 3.55rem);
-        letter-spacing: -0.07em;
+        font-size: clamp(3.2rem, 13.5vw, 3.45rem);
+        letter-spacing: -0.072em;
       }
 
       .social-nav {
-        gap: 0.15rem 1rem;
+        gap: 0.55rem;
+      }
+
+      .social-link {
+        padding-inline: 0.85rem;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .visual-glass {
+        background: rgba(217, 245, 154, 0.13);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
       }
     }
 
@@ -314,32 +460,69 @@
         animation-iteration-count: 1 !important;
       }
     }
+
+    @supports not (overflow: clip) {
+      body {
+        overflow-x: hidden;
+      }
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .visual-glass {
+        background: rgba(217, 245, 154, 0.14);
+      }
+    }
   </style>
 </head>
 
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="wordmark">SIVNSH7</div>
-    <p class="header-context">A personal note on direction</p>
+    <a class="wordmark" href="#top" aria-label="SIVNSH7, back to top">SIVNSH7<span>.</span></a>
+    <p class="header-note">A personal space in transition</p>
   </header>
 
-  <main class="page-main" id="main">
+  <main class="site-main" id="main">
     <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">A change in focus</p>
+      <div class="hero-copy">
+        <p class="eyebrow">A note on what comes next</p>
 
-      <div class="hero-grid">
         <h1 id="page-title">
           Same name.
           <span>New direction.</span>
         </h1>
 
-        <div class="hero-copy">
-          <p>
-            I'm taking SIVNSH7 beyond its previous niche. The next focus is still
-            taking shape, so I'm leaving room for the work to define it.
-          </p>
+        <p class="hero-description">
+          I'm taking SIVNSH7 beyond its previous niche. The next focus is still
+          taking shape, and I don't want to give it a label before the work does.
+        </p>
+
+        <nav class="social-nav" aria-label="Social profiles">
+          <a class="social-link social-link-primary"
+             href="https://www.instagram.com/ig-sivnx7/"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Instagram profile, ig-sivnx7">
+            Instagram <span>@ig-sivnx7</span>
+          </a>
+
+          <a class="social-link social-link-secondary"
+             href="https://github.com/sivnsh7"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="GitHub profile, sivnsh7">
+            GitHub <span>@sivnsh7</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-shell">
+          <div class="visual-glass"></div>
+          <div class="visual-orbit"></div>
+          <div class="visual-orbit-inner"></div>
+          <div class="visual-cut"></div>
         </div>
       </div>
     </section>
@@ -347,24 +530,7 @@
 
   <footer class="site-footer">
     <p class="copyright">© 2026 Shivansh. All rights reserved.</p>
-
-    <nav class="social-nav" aria-label="Social profiles">
-      <a class="social-link"
-         href="https://www.instagram.com/ig-sivnx7/"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="Instagram profile, ig-sivnx7">
-        Instagram <span>@ig-sivnx7</span>
-      </a>
-
-      <a class="social-link"
-         href="https://github.com/sivnsh7"
-         target="_blank"
-         rel="noopener noreferrer"
-         aria-label="GitHub profile, sivnsh7">
-        GitHub <span>@sivnsh7</span>
-      </a>
-    </nav>
+    <p class="footer-note">The name stays. The direction changes.</p>
   </footer>
 </body>
 </html>
