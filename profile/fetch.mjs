@@ -1,4 +1,5 @@
-// Fetch real GitHub numbers via GraphQL (Actions provides GITHUB_TOKEN).
+// Fetch PUBLIC GitHub numbers only via GraphQL (Actions provides GITHUB_TOKEN).
+// Repositories are filtered privacy:PUBLIC; private/restricted contributions are subtracted, never named or counted.
 // Without a token, keeps existing profile/data/github.json untouched.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -9,7 +10,7 @@ const token = process.env.GITHUB_TOKEN;
 if (!token) { console.log('No GITHUB_TOKEN; keeping existing data.'); process.exit(0); }
 const to = new Date(), from = new Date(to - 365 * 86400000);
 const query = `query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){
- contributionsCollection(from:$from,to:$to){totalCommitContributions totalPullRequestContributions
+ contributionsCollection(from:$from,to:$to){restrictedContributionsCount totalCommitContributions totalPullRequestContributions
  totalIssueContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
  repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false){totalCount
  nodes{stargazerCount languages(first:20){edges{size node{name color}}}}}}}`;
@@ -44,7 +45,7 @@ for (const d of [...days].reverse()) { if (!d.contributionCount) break; currentS
 const data = { username: cfg.username, fetchedAt: new Date().toISOString(), sample: false,
   stats: { commits: cc.totalCommitContributions, pullRequests: cc.totalPullRequestContributions,
     issues: cc.totalIssueContributions, stars, repositories: user.repositories.totalCount,
-    contributions: cc.contributionCalendar.totalContributions, currentStreak, longestStreak },
+    contributions: Math.max(0, cc.contributionCalendar.totalContributions - (cc.restrictedContributionsCount||0)), currentStreak, longestStreak },
   languages, days };
 await mkdir(path.join(dir, 'data'), { recursive: true });
 await writeFile(path.join(dir, 'data/github.json'), JSON.stringify(data, null, 1) + '\n');
