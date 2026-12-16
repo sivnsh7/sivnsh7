@@ -1,216 +1,182 @@
+// Zero-dependency animated contribution-square card renderer.
+// Reads profile/config.json, profile/mosaic.json, profile/data/github.json
+// Writes profile/cards/*-{dark,light}.svg and regenerates README.md
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
-
 const here = path.dirname(fileURLToPath(import.meta.url));
-const out = path.join(here, 'cards');
+const root = path.join(here, '..');
 const cfg = JSON.parse(await readFile(path.join(here, 'config.json'), 'utf8'));
-await mkdir(out, { recursive: true });
-
+const mosaic = JSON.parse(await readFile(path.join(here, 'mosaic.json'), 'utf8'));
 let data = { sample: true, stats: {}, languages: [], days: [] };
-try {
-  data = JSON.parse(await readFile(path.join(here, 'data', 'github.json'), 'utf8'));
-} catch {}
-const sample = data.sample !== false;
+try { data = JSON.parse(await readFile(path.join(here, 'data/github.json'), 'utf8')); } catch {}
+const live = data.sample === false;
+await mkdir(path.join(here, 'cards'), { recursive: true });
 
 const themes = {
-  dark: {
-    bg: '#0B0D12', panel: '#111722', border: '#293241', text: '#EEF2F7',
-    muted: '#91A0B4', empty: '#192231',
-    levels: ['#192231', '#25384B', '#34556D', '#4D7890', '#E1141A'],
-    accent: '#E1141A'
-  },
-  light: {
-    bg: '#F5F7FA', panel: '#FFFFFF', border: '#D9E0E8', text: '#17202B',
-    muted: '#627084', empty: '#E9EDF2',
-    levels: ['#E9EDF2', '#D5E1EA', '#AFC6D7', '#769CB7', '#E1141A'],
-    accent: '#C8131A'
-  }
+  dark: { bg:'#0B0D12', panel:'#111722', border:'#293241', text:'#EEF2F7', muted:'#93A3B8', empty:'#192231',
+    levels:['#192231','#33242E','#6E2430','#A81B28','#E1141A'], accent:'#FF3B47', mosaic:['#141A26','#4A2C20','#8A4B2A','#D98A4B','#FFD9A8'] },
+  light:{ bg:'#F6F3EE', panel:'#FFFFFF', border:'#E2DAD0', text:'#1B1614', muted:'#6E6259', empty:'#EDE6DC',
+    levels:['#EDE6DC','#EBC9C4','#DE938B','#C94A4A','#B30F18'], accent:'#B30F18', mosaic:['#EDE6DC','#E8C39A','#D98A4B','#A85B2A','#6E3418'] }
 };
+const esc = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const T = (x,y,s,size,fill,extra='') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(s)}</text>`;
+const L = (x,y,s,t) => T(x,y,s,12,t.muted,'letter-spacing="2"');
+const R = (x,y,w,h,t,r=14) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${t.panel}" stroke="${t.border}"/>`;
+const SQ = (x,y,s,fill,d=0) => `<rect class="sq" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s}" height="${s}" rx="2" fill="${fill}" style="animation-delay:${d.toFixed(2)}s"/>`;
+function svg(w,h,t,body){
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img">\n<style>\n@keyframes pop{0%,4%{opacity:.15;transform:scale(.55)}22%,80%{opacity:1;transform:scale(1)}96%,100%{opacity:.85;transform:scale(.94)}}\n@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}\n.sq{transform-box:fill-box;transform-origin:center;animation:pop 9s ease-in-out infinite}\n.rise{animation:rise .8s ease both}\ntext{font-family:ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace}\n@media (prefers-reduced-motion:reduce){.sq,.rise{animation:none!important;opacity:1!important;transform:none!important}}\n</style>\n<rect width="${w}" height="${h}" rx="22" fill="${t.bg}"/><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="21" fill="none" stroke="${t.border}" stroke-width="2"/>\n${body}\n</svg>\n`;
+}
+const save = async (name,theme,body,w,h) =>
+  writeFile(path.join(here,'cards',`${name}-${theme}.svg`), svg(w,h,themes[theme],body));
 
-const esc = value => String(value ?? '')
-  .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-
-const text = (x, y, value, size, color, extra = '') =>
-  '<text x="' + x + '" y="' + y + '" font-family="JetBrains Mono,ui-monospace,monospace" font-size="' +
-  size + '" fill="' + color + '" ' + extra + '>' + esc(value) + '</text>';
-
-const label = (x, y, value, t) =>
-  text(x, y, value, 12, t.muted, 'letter-spacing="1.5"');
-
-const rect = (x, y, w, h, fill, stroke, radius = 14) =>
-  '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
-  '" rx="' + radius + '" fill="' + fill + '" stroke="' + stroke + '"/>';
-
-const square = (x, y, size, fill, delay = 0) =>
-  '<rect class="sq" x="' + x + '" y="' + y + '" width="' + size + '" height="' + size +
-  '" rx="2" fill="' + fill + '" style="animation-delay:' + delay.toFixed(2) + 's"/>';
-
-function svg(width, height, t, body) {
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
-  <style>
-    @keyframes appear { 0%,5% { opacity:0; transform:scale(.65) } 24%,78% { opacity:1; transform:scale(1) } 100% { opacity:.9; transform:scale(.96) } }
-    @keyframes sweep { 0%,18% { opacity:0; transform:translateX(-800px) } 48%,72% { opacity:.3 } 100% { opacity:0; transform:translateX(800px) } }
-    .sq { transform-box:fill-box; transform-origin:center; animation:appear 10s ease-in-out infinite; }
-    .shine { animation:sweep 9s ease-in-out infinite; }
-    text { font-family:'JetBrains Mono',ui-monospace,monospace; }
-    @media (prefers-reduced-motion:reduce) {
-      .sq,.shine { animation:none!important; opacity:1!important; transform:none!important; }
-    }
-  </style>
-  <rect width="${width}" height="${height}" rx="22" fill="${t.bg}"/>
-  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="21" fill="none" stroke="${t.border}" stroke-width="2"/>
-  ${body}
-</svg>`;
+// 5x7 pixel font for the square-spelled handle
+const FONT = {
+ S:['01110','10001','10000','01110','00001','10001','01110'],
+ H:['10001','10001','10001','11111','10001','10001','10001'],
+ I:['01110','00100','00100','00100','00100','00100','01110'],
+ V:['10001','10001','10001','10001','10001','01010','00100'],
+ N:['10001','11001','10101','10011','10001','10001','10001'],
+ '7':['11111','00001','00010','00100','01000','01000','01000'],
+ A:['01110','10001','10001','11111','10001','10001','10001']
+};
+function squareWord(word,x,y,cell,t){
+  let out='',cx=x;
+  for(const ch of word){
+    const g=FONT[ch]; if(!g){cx+=cell*3;continue;}
+    g.forEach((row,ry)=>[...row].forEach((b,rx)=>{
+      out+=SQ(cx+rx*(cell+2),y+ry*(cell+2),cell,b==='1'?t.accent:t.levels[1],(cx/90+ry*.06+rx*.03));
+    }));
+    cx+=6*(cell+2);
+  }
+  return out;
 }
 
-async function save(name, themeName, body, width, height) {
-  const t = themes[themeName];
-  await writeFile(path.join(out, name + '-' + themeName + '.svg'), svg(width, height, t, body));
+for(const theme of ['dark','light']){
+  const t=themes[theme];
+  // HEADER — 40x40 photo mosaic + square-spelled handle
+  let b=R(28,28,364,364,t,18);
+  mosaic.levels.forEach((lv,i)=>{
+    b+=SQ(56+(i%40)*7.4,56+Math.floor(i/40)*7.4,5.8,t.mosaic[lv],((i%40)+Math.floor(i/40))*.014);
+  });
+  b+=L(440,84,'01 / PROFILE',t);
+  b+=squareWord(cfg.handle,440,104,11,t);
+  b+=T(440,232,cfg.displayName,30,t.text,'font-weight="700" letter-spacing="3"');
+  cfg.role.forEach((r,i)=>{ b+=T(440,272+i*30,r,18,t.muted); });
+  b+=R(440,318,600,52,t,10)+T(464,351,cfg.tagline,15,t.accent,'letter-spacing="1"');
+  await save('header',theme,b,1280,420);
+
+  // ABOUT — git log
+  b=L(36,42,'02 / GIT LOG — ABOUT',t);
+  b+=`<line x1="52" y1="66" x2="52" y2="196" stroke="${t.border}" stroke-width="2"/>`;
+  cfg.about.forEach(([m,d],i)=>{
+    const y=88+i*36;
+    b+=`<circle cx="52" cy="${y-5}" r="6" fill="${i?t.levels[3]:t.accent}"/>`;
+    b+=T(80,y,m,16,t.text)+T(1240,y,d,12,t.muted,'text-anchor="end"');
+  });
+  await save('about',theme,b,1280,232);
+
+  // STACK — flipping tiles (rise animation, staggered)
+  b=L(32,38,'03 / STACK',t);
+  cfg.stack.forEach((s,i)=>{
+    const x=30+(i%8)*153,y=56+Math.floor(i/8)*78;
+    b+=`<g class="rise" style="animation-delay:${(i*.07).toFixed(2)}s">${R(x,y,140,62,t,10)}${SQ(x+14,y+14,10,t.accent,i*.05)}${T(x+14,y+48,s.toUpperCase(),12,t.text)}</g>`;
+  });
+  await save('stack',theme,b,1280,226);
+
+  // STATS — towers
+  const items=[['COMMITS',data.stats?.commits],['PULL REQ',data.stats?.pullRequests],['ISSUES',data.stats?.issues],['STARS',data.stats?.stars],['REPOS',data.stats?.repositories]];
+  b=L(30,38,'04 / GITHUB OUTPUT',t);
+  if(!live)b+=T(600,38,'PENDING FIRST FETCH',9,t.accent,'text-anchor="end"');
+  const max=Math.max(1,...items.map(([,v])=>Number(v)||0));
+  items.forEach(([n,v],i)=>{
+    const x=34+i*118, shown=(v===undefined||v===null)?'—':Number(v).toLocaleString('en-US');
+    const blocks=Math.max(1,Math.round(Math.sqrt((Number(v)||0)/max)*7));
+    for(let j=0;j<blocks;j++)b+=SQ(x+8,196-j*13,10,t.levels[Math.min(4,1+Math.floor(j/2))],(i*7+j)*.05);
+    b+=T(x,222,shown,24,t.text,'font-weight="700"')+T(x,244,n,10,t.muted);
+  });
+  await save('stats',theme,b,630,262);
+
+  // LANGUAGES — 100 squares = 100%
+  const langs=(data.languages||[]).slice(0,5);
+  b=L(28,38,'05 / LANGUAGE MIX',t);
+  if(!live)b+=T(600,38,'PENDING FIRST FETCH',9,t.accent,'text-anchor="end"');
+  let acc=0; const owner=[];
+  langs.forEach((l,i)=>{ const n=Math.round(l.percent); for(let k=0;k<n&&owner.length<100;k++)owner.push(i); acc+=n; });
+  while(owner.length<100)owner.push(-1);
+  owner.forEach((o,i)=>{
+    b+=SQ(30+(i%20)*28.6,56+Math.floor(i/20)*28,21,o<0?t.empty:(langs[o].color||t.accent),i*.008);
+  });
+  langs.forEach((l,i)=>{
+    const x=30+(i%3)*200,y=224+Math.floor(i/3)*24;
+    b+=SQ(x,y-11,11,l.color||t.accent)+T(x+20,y,`${l.name} ${l.percent.toFixed(1)}%`,12,t.text);
+  });
+  await save('languages',theme,b,630,262);
+
+  // STREAK — year calendar, longest streak accents via level 4
+  b=L(30,40,'06 / CONTRIBUTIONS — LAST 12 MONTHS',t);
+  if(!live)b+=T(1246,40,'PENDING FIRST FETCH',10,t.accent,'text-anchor="end"');
+  const days=(data.days||[]).slice(-364);
+  for(let i=0;i<364;i++){
+    const d=days[i]; const lv=d?(d.level??(d.contributionCount?Math.min(4,1+Math.floor(d.contributionCount/3)):0)):0;
+    b+=SQ(34+(i%52)*23.4,62+Math.floor(i/52)*23,16,t.mosaic[lv],i*.003);
+  }
+  const s=data.stats||{};
+  b+=T(34,252,`TOTAL ${s.contributions??'—'}    CURRENT STREAK ${s.currentStreak??'—'}d    LONGEST ${s.longestStreak??'—'}d`,14,t.text);
+  await save('streak',theme,b,1280,282);
+
+  // PROJECTS
+  b=L(36,42,'07 / SELECTED PROJECTS',t)+T(36,82,'Things I am building, testing and refining.',20,t.text);
+  await save('projects-heading',theme,b,1280,108);
+  for(let i=0;i<cfg.projects.length;i++){
+    const p=cfg.projects[i];
+    b=L(30,38,`PROJECT / 0${i+1}`,t)
+      +T(30,86,p.name,27,t.text,'font-weight="700"')
+      +T(30,114,p.lang,11,t.accent,'letter-spacing="1"');
+    p.desc.forEach((d,j)=>{ b+=T(30,150+j*24,d,14,t.muted); });
+    b+=T(30,216,p.tags,10,t.text,'letter-spacing="1"');
+    for(let j=0;j<8;j++)b+=SQ(512+j*13,26,8,t.levels[(i+j)%5],j*.06);
+    await save(`project-${i+1}`,theme,b,630,240);
+  }
+
+  // LINKS
+  for(let i=0;i<cfg.links.length;i++){
+    const l=cfg.links[i];
+    b=R(8,8,270,80,t,12)+SQ(26,26,12,t.accent,i*.08)
+      +T(50,40,l.name.toUpperCase(),15,t.text,'font-weight="700" letter-spacing="1"')
+      +T(26,68,l.label,10,t.muted,'letter-spacing="1"');
+    await save(`link-${i+1}`,theme,b,286,96);
+  }
+
+  // FOOTER
+  b=L(34,38,'08 / END OF LOG',t)+T(34,86,'$ git push origin main',17,t.text);
+  for(let i=0;i<64;i++)b+=SQ(400+i*13,64,9,t.levels[Math.min(4,Math.floor(i/13))],i*.012);
+  b+=T(1246,122,'Everything up-to-date.',12,t.muted,'text-anchor="end"');
+  await save('footer',theme,b,1280,148);
 }
 
-const photoPath = path.join(here, cfg.photo || 'avatar.jpg');
-const pixels = await sharp(photoPath).rotate()
-  .resize(40, 40, { fit: 'cover', position: 'attention' })
-  .greyscale().raw().toBuffer();
-
-const mosaic = Array.from(pixels, value =>
-  value < 38 ? 0 : value < 74 ? 1 : value < 108 ? 2 : value < 145 ? 3 : 4
-);
-
-for (const themeName of ['dark', 'light']) {
-  const t = themes[themeName];
-
-  // Hero: the uploaded gym photograph becomes an actual 40 × 40 contribution-square mosaic.
-  const hero = [rect(28, 28, 360, 360, t.panel, t.border, 18)];
-  for (let i = 0; i < 1600; i++) {
-    const x = 58 + (i % 40) * 7.2;
-    const y = 58 + Math.floor(i / 40) * 7.2;
-    hero.push(square(x, y, 5.6, t.levels[mosaic[i]], ((i % 40) + Math.floor(i / 40)) * .012));
-  }
-  hero.push(label(440, 82, '01 / PROFILE', t));
-  hero.push(text(440, 150, cfg.displayName.toUpperCase(), 40, t.text, 'font-weight="700" letter-spacing="2"'));
-  hero.push(text(440, 205, cfg.role, 18, t.muted));
-  hero.push(text(440, 245, cfg.location + '  /  ' + cfg.tagline, 14, t.accent));
-  hero.push(rect(440, 286, 590, 58, t.panel, t.border, 10));
-  hero.push(text(466, 322, 'BUILD  ·  INSPECT  ·  TEST  ·  DOCUMENT', 15, t.text));
-  hero.push(text(440, 378, 'LINUX SYSTEMS  /  SECURITY TOOLING  /  AI INTEGRATION', 11, t.muted));
-  await save('header', themeName, hero.join(''), 1280, 420);
-
-  const about = [label(36, 40, '02 / CURRENT LOG', t)];
-  cfg.about.forEach((item, i) => {
-    const y = 86 + i * 34;
-    about.push(text(42, y, i === 0 ? '●' : '│', 14, t.accent));
-    about.push(text(72, y, item.message, 14, t.text));
-    about.push(text(1160, y, item.date, 11, t.muted, 'text-anchor="end"'));
-  });
-  about.push(text(42, 205, 'Small, tested steps. Useful things shipped.', 12, t.muted));
-  await save('about', themeName, about.join(''), 1280, 230);
-
-  const stack = [label(32, 32, '03 / TOOLS & TECHNOLOGIES', t)];
-  cfg.stack.forEach((item, i) => {
-    const x = 30 + (i % 8) * 153;
-    const y = 52 + Math.floor(i / 8) * 76;
-    stack.push(rect(x, y, 140, 62, t.panel, t.border, 10));
-    stack.push(text(x + 14, y + 38, item.name.toUpperCase(), 11, t.text));
-    stack.push(square(x + 118, y + 12, 8, t.accent, i * .05));
-  });
-  await save('stack', themeName, stack.join(''), 1280, 220);
-
-  const statItems = [
-    ['COMMITS', data.stats?.commits],
-    ['PULL REQUESTS', data.stats?.pullRequests],
-    ['ISSUES', data.stats?.issues],
-    ['STARS', data.stats?.stars],
-    ['REPOSITORIES', data.stats?.repositories]
-  ];
-  const stats = [label(30, 38, '04 / GITHUB OUTPUT', t)];
-  if (sample) stats.push(text(600, 38, 'LIVE DATA PENDING FIRST FETCH', 9, t.accent, 'text-anchor="end"'));
-  statItems.forEach(([name, value], i) => {
-    const x = 28 + i * 119;
-    const shown = Number.isFinite(Number(value)) && value !== undefined ? Number(value).toLocaleString('en-US') : '—';
-    stats.push(text(x, 104, shown, 25, t.text, 'font-weight="700"'));
-    stats.push(text(x, 130, name, 9, t.muted));
-    for (let j = 0; j < 5; j++) stats.push(square(x + j * 12, 176 - j * 7, 7, t.levels[(i + j) % 5], (i * 5 + j) * .04));
-  });
-  await save('stats', themeName, stats.join(''), 630, 220);
-
-  const languages = (data.languages || []).slice(0, 6);
-  const langBody = [label(28, 38, '05 / LANGUAGE MIX', t)];
-  if (sample) langBody.push(text(600, 38, 'SAMPLE / PENDING', 9, t.accent, 'text-anchor="end"'));
-  const proportions = languages.map(x => Math.max(0, Number(x.percent) || 0));
-  const squares = [];
-  for (let i = 0; i < 100; i++) {
-    const pct = (i + .5) * 100 / 100;
-    let sum = 0, selected = -1;
-    for (let j = 0; j < proportions.length; j++) {
-      sum += proportions[j];
-      if (pct <= sum) { selected = j; break; }
-    }
-    squares.push(selected);
-  }
-  for (let i = 0; i < 100; i++) {
-    const idx = squares[i];
-    const fill = idx < 0 ? t.empty : (languages[idx]?.color || t.accent);
-    langBody.push(square(30 + (i % 10) * 24, 58 + Math.floor(i / 10) * 20, 16, fill, i * .006));
-  }
-  languages.forEach((item, i) => {
-    const x = 30 + (i % 2) * 280;
-    const y = 280 + Math.floor(i / 2) * 0;
-    langBody.push(text(x, y, item.name + '  ' + Math.round(item.percent) + '%', 11, t.text));
-  });
-  await save('languages', themeName, langBody.join(''), 630, 310);
-
-  const streak = [label(30, 38, '06 / CONTRIBUTION CALENDAR', t)];
-  if (sample) streak.push(text(1240, 38, 'SAMPLE / PENDING', 10, t.accent, 'text-anchor="end"'));
-  const days = data.days || [];
-  for (let i = 0; i < 364; i++) {
-    const count = Number(days[i]?.contributionCount || 0);
-    const level = count === 0 ? 0 : count < 3 ? 1 : count < 6 ? 2 : count < 10 ? 3 : 4;
-    streak.push(square(32 + (i % 52) * 22.5, 64 + Math.floor(i / 52) * 22, 15, t.levels[level], i * .002));
-  }
-  const s = data.stats || {};
-  streak.push(text(32, 244,
-    'TOTAL ' + (s.contributions ?? '—') + '     CURRENT STREAK ' + (s.currentStreak ?? '—') + 'd     LONGEST ' + (s.longestStreak ?? '—') + 'd',
-    13, t.text));
-  await save('streak', themeName, streak.join(''), 1280, 280);
-
-  await save('projects-heading', themeName,
-    label(36, 40, '07 / SELECTED PROJECTS', t) +
-    text(36, 78, 'Things I am building, testing and refining.', 20, t.text),
-    1280, 100
-  );
-
-  for (let i = 0; i < cfg.projects.length; i++) {
-    const p = cfg.projects[i];
-    const body = [
-      label(30, 36, 'PROJECT / 0' + (i + 1), t),
-      text(30, 82, p.name, 24, t.text, 'font-weight="700"'),
-      text(30, 113, (p.language || '').toUpperCase(), 10, t.accent),
-      text(30, 151, p.description.slice(0, 80), 12, t.muted),
-      text(30, 184, (p.tags || []).join('  /  '), 9, t.text)
-    ];
-    await save('project-' + (i + 1), themeName, body.join(''), 630, 220);
-  }
-
-  for (let i = 0; i < cfg.links.length; i++) {
-    const link = cfg.links[i];
-    const body = rect(10, 10, 266, 76, t.panel, t.border, 12) +
-      label(28, 40, link.name.toUpperCase(), t) +
-      text(28, 66, link.label, 10, t.text);
-    await save('link-' + (i + 1), themeName, body, 286, 96);
-  }
-
-  const footer = [
-    label(34, 36, '08 / END OF LOG', t),
-    text(34, 82, '$ git push origin main', 17, t.text)
-  ];
-  for (let i = 0; i < 70; i++) footer.push(square(390 + i * 11, 58, 7, t.levels[Math.min(4, Math.floor(i / 14))], i * .01));
-  footer.push(text(1235, 111, 'Everything up-to-date', 12, t.muted, 'text-anchor="end"'));
-  await save('footer', themeName, footer.join(''), 1280, 145);
-}
-
-console.log('Rendered all light and dark profile cards for @' + cfg.username + '.');
+// README with theme-aware <picture> cards
+const pic=(name,alt,w='100%')=>`  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg" />\n    <img src="profile/cards/${name}-light.svg" width="${w}" alt="${alt}" />\n  </picture>`;
+const readme=`<!-- Generated by profile/render.mjs — edit profile/config.json, then run: node profile/render.mjs -->
+${pic('header','SHIVANSH (SIVNSH7) — AI gateways, hotel SaaS, Linux systems. Back double-biceps photo rendered as a 40x40 contribution-square mosaic.')}
+${pic('about','Git log style about card.')}
+${pic('stack','Stack tiles.')}
+<table><tr><td width="50%" valign="top">
+${pic('stats','GitHub commits, pull requests, issues, stars and repositories.')}
+</td><td width="50%" valign="top">
+${pic('languages','Language mix as 100 squares; each square is 1 percent.')}
+</td></tr></table>
+${pic('streak','Contribution calendar and streaks.')}
+${pic('projects-heading','Selected projects.')}
+<table>
+<tr><td width="50%" valign="top"><a href="${cfg.projects[0].url}">${pic('project-1',cfg.projects[0].name)}</a></td>
+<td width="50%" valign="top"><a href="${cfg.projects[1].url}">${pic('project-2',cfg.projects[1].name)}</a></td></tr>
+<tr><td width="50%" valign="top"><a href="${cfg.projects[2].url}">${pic('project-3',cfg.projects[2].name)}</a></td>
+<td width="50%" valign="top"><a href="${cfg.projects[3].url}">${pic('project-4',cfg.projects[3].name)}</a></td></tr>
+</table>
+<p align="center">${cfg.links.map((l,i)=>`<a href="${l.url}">${pic(`link-${i+1}`,l.name,'23%')}</a>`).join(' ')}</p>
+${pic('footer','git push origin main — Everything up-to-date.')}
+<p align="center"><sub>${cfg.tagline} · <a href="https://github.com/${cfg.username}">@${cfg.username}</a></sub></p>
+`;
+await writeFile(path.join(root,'README.md'),readme);
+console.log(`Rendered ${live?'live':'pending-data'} dark+light cards + README for @${cfg.username}.`);

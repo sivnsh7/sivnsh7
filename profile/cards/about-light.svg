@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="232" viewBox="0 0 1280 232" role="img">
+<style>
+@keyframes pop{0%,4%{opacity:.15;transform:scale(.55)}22%,80%{opacity:1;transform:scale(1)}96%,100%{opacity:.85;transform:scale(.94)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sq{transform-box:fill-box;transform-origin:center;animation:pop 9s ease-in-out infinite}
+.rise{animation:rise .8s ease both}
+text{font-family:ui-monospace,'JetBrains Mono',Menlo,Consolas,monospace}
+@media (prefers-reduced-motion:reduce){.sq,.rise{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+<rect width="1280" height="232" rx="22" fill="#F6F3EE"/><rect x="1" y="1" width="1278" height="230" rx="21" fill="none" stroke="#E2DAD0" stroke-width="2"/>
+<text x="36" y="42" font-size="12" fill="#6E6259" letter-spacing="2">02 / GIT LOG — ABOUT</text><line x1="52" y1="66" x2="52" y2="196" stroke="#E2DAD0" stroke-width="2"/><circle cx="52" cy="83" r="6" fill="#B30F18"/><text x="80" y="88" font-size="16" fill="#1B1614" >feat: Thahro — hotel PMS for owner-run hotels</text><text x="1240" y="88" font-size="12" fill="#6E6259" text-anchor="end">DEC 2026</text><circle cx="52" cy="119" r="6" fill="#C94A4A"/><text x="80" y="124" font-size="16" fill="#1B1614" >feat: Router7 — free LLM providers, one endpoint</text><text x="1240" y="124" font-size="12" fill="#6E6259" text-anchor="end">DEC 2026</text><circle cx="52" cy="155" r="6" fill="#C94A4A"/><text x="80" y="160" font-size="16" fill="#1B1614" >feat: Blink — local-first Linux host monitor</text><text x="1240" y="160" font-size="12" fill="#6E6259" text-anchor="end">2026</text><circle cx="52" cy="191" r="6" fill="#C94A4A"/><text x="80" y="196" font-size="16" fill="#1B1614" >chore: learning by shipping, testing, documenting</text><text x="1240" y="196" font-size="12" fill="#6E6259" text-anchor="end">ONGOING</text>
+</svg>

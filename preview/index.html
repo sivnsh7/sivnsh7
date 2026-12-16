@@ -1,57 +1,10 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>sivnsh7 · contribution-square profile preview</title>
-  <link rel="stylesheet" href="preview.css">
-</head>
-<body>
-  <header class="top">
-    <div>
-      <p class="eyebrow">GITHUB PROFILE / LOCAL PREVIEW</p>
-      <h1>SHIVANSH <span>@sivnsh7</span></h1>
-      <p>Contribution squares · animated SVG cards · responsive README layout</p>
-    </div>
-    <button id="theme" type="button">Switch to light mode</button>
-  </header>
-  <main>
-    <img class="full" data-card="header" src="../profile/cards/header-dark.svg" alt="Profile header">
-    <img class="full" data-card="about" src="../profile/cards/about-dark.svg" alt="About">
-    <img class="full" data-card="stack" src="../profile/cards/stack-dark.svg" alt="Technology stack">
-    <section class="two">
-      <img data-card="stats" src="../profile/cards/stats-dark.svg" alt="GitHub stats">
-      <img data-card="languages" src="../profile/cards/languages-dark.svg" alt="Language mix">
-    </section>
-    <img class="full" data-card="streak" src="../profile/cards/streak-dark.svg" alt="Contribution streak">
-    <img class="full" data-card="projects-heading" src="../profile/cards/projects-heading-dark.svg" alt="Selected projects">
-    <section class="two projects">
-      <img data-card="project-1" src="../profile/cards/project-1-dark.svg" alt="Router7">
-      <img data-card="project-2" src="../profile/cards/project-2-dark.svg" alt="Thahro PMS">
-      <img data-card="project-3" src="../profile/cards/project-3-dark.svg" alt="OSIANT">
-      <img data-card="project-4" src="../profile/cards/project-4-dark.svg" alt="Blink">
-    </section>
-    <section class="links">
-      <img data-card="link-1" src="../profile/cards/link-1-dark.svg" alt="GitHub">
-      <img data-card="link-2" src="../profile/cards/link-2-dark.svg" alt="Instagram">
-      <img data-card="link-3" src="../profile/cards/link-3-dark.svg" alt="LinkedIn">
-      <img data-card="link-4" src="../profile/cards/link-4-dark.svg" alt="Email">
-    </section>
-    <img class="full" data-card="footer" src="../profile/cards/footer-dark.svg" alt="Footer">
-    <p class="note">Before the first successful GitHub data fetch, cards that depend on live numbers are marked as sample/pending.</p>
-  </main>
-  <script>
-    const root = document.documentElement;
-    const button = document.getElementById('theme');
-    let theme = 'dark';
-    button.addEventListener('click', () => {
-      theme = theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = theme;
-      document.querySelectorAll('[data-card]').forEach((img) => {
-        img.src = '../profile/cards/' + img.dataset.card + '-' + theme + '.svg';
-      });
-      button.textContent = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-    });
-  </script>
-</body>
-</html>
+<!doctype html><meta charset="utf-8"><title>sivnsh7 profile preview</title>
+<body style="background:#0B0D12;margin:0;padding:24px">
+<script>
+const cards=['header','about','stack','stats','languages','streak','projects-heading','project-1','project-2','project-3','project-4','link-1','link-2','link-3','link-4','footer'];
+for(const theme of ['dark','light']){
+  document.body.insertAdjacentHTML('beforeend',`<h2 style="color:#888;font-family:monospace">${theme}</h2>`);
+  for(const c of cards)document.body.insertAdjacentHTML('beforeend',
+    `<img src="../profile/cards/${c}-${theme}.svg" style="width:100%;max-width:1100px;display:block;margin:12px auto">`);
+}
+</script>
