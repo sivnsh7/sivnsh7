@@ -14,4 +14,4 @@ Based in Bhopal, India. I build in public, one project at a time, and document w
 - [Blink](https://github.com/sivnsh7/blink) — local-first Linux host monitor
 - [sivnsh7-skills](https://github.com/sivnsh7/sivnsh7-skills) — reusable agent workflows
 
-[Portfolio](https://sivnsh7.in) · [LinkedIn](https://www.linkedin.com/in/sivnsh7/) · [X](https://x.com/sivnsh7)
+[Portfolio](https://sivnsh7.in) · [LinkedIn](https://www.linkedin.com/in/sivnsh7/) · [X](https://x.com/sivnsh7) · [Instagram](https://www.instagram.com/sivnx7/)
